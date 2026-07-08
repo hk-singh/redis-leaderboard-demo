@@ -1,0 +1,14 @@
+[project]
+name = "redis-leaderboard-demo"
+version = "0.1.0"
+description = "Redis sorted sets powering a gaming leaderboard and a top-k trending feed (System Design Interview Vol 2, hands-on)"
+requires-python = ">=3.11"
+dependencies = [
+    "redis>=5.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+]
+
+[tool.uv]
+# Plain scripts, not an installable package — uv should only manage the deps.
+package = false

@@ -10,16 +10,17 @@ Vol 2* — Redis sorted sets powering a gaming leaderboard **and** a top-k
 # 1. A local Redis (any way you like)
 redis-server --daemonize yes
 
-# 2. Deps
-pip install -r requirements.txt
+# 2. Terminal walkthrough (leaderboard + trending, with commentary)
+#    uv creates the venv and installs deps on first run — no setup step
+uv run simulate.py
 
-# 3. Terminal walkthrough (leaderboard + trending, with commentary)
-python3 simulate.py
-
-# 4. Live dashboard with simulated traffic
-uvicorn app:app
+# 3. Live dashboard with simulated traffic
+uv run uvicorn app:app
 # open http://localhost:8000  — ranks shuffle in real time
 ```
+
+(No [uv](https://docs.astral.sh/uv/)? `pip install redis fastapi 'uvicorn[standard]'`
+and drop the `uv run` prefixes.)
 
 ## What's where
 
